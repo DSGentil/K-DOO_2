@@ -216,3 +216,11 @@ dialog{color:var(--white);background:var(--brand);border:1px solid #688695;borde
  .case-atmosphere .synapse-art:first-child{left:-100px;bottom:-8%}
 }
 @media(prefers-reduced-motion:reduce){.method-gallery .deck-tabs button{transition:none}.method-gallery .deck-panel[role=tabpanel]:not([hidden]){animation:none}}
+
+.pitch .method-scribble{display:inline-flex;align-items:flex-start;gap:6px;color:#87eef5;background:transparent;border:0;padding:3px 0 0;min-height:46px;font-size:.96rem;text-decoration:none}
+.pitch .method-scribble span{text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px;padding-top:2px}
+.pitch .method-sketch{display:block;flex:none;max-width:20vw;height:auto;margin-top:0;overflow:visible;filter:drop-shadow(0 2px 4px #0617236e);transition:transform .3s cubic-bezier(.2,.7,.25,1)}
+.pitch .method-scribble:hover span,.pitch .method-scribble:focus-visible span{color:#fff}
+.pitch .method-scribble:hover .method-sketch{transform:translate(2px,3px)}
+.pitch .method-scribble:focus-visible{outline:2px solid #87eef5;outline-offset:5px;border-radius:2px}
+@media(prefers-reduced-motion:reduce){.pitch .method-sketch{transition:none}.pitch .method-scribble:hover .method-sketch{transform:none}}
