@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=metodo-1"><script src="config.js" defer></script><script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=metodo-motion-1"><script src="config.js" defer></script><script src="app.js" defer></script><script src="metodo.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -32,13 +32,48 @@
 </div></section>
 <section class="method" id="metodo" aria-labelledby="method-title">
 <div class="shell">
-<div class="method-intro"><div><p class="kicker"><span></span> O QUE SIGNIFICA K-DOO?</p><h2 id="method-title">Quatro decisões antes de rodar a campanha.</h2></div><p>A sigla vem do inglês. Cada letra responde a uma pergunta que ajuda a sair do briefing com um plano que faz sentido.</p></div>
-<ol class="steps" aria-label="As quatro etapas do K-DOO">
-<li><span class="step-letter">K</span><h3 lang="en">Knowledge</h3><p>Que dados e experiências já temos?</p></li>
-<li><span class="step-letter">D</span><h3 lang="en">Diagnosis</h3><p>Onde está o gargalo? Cruze mercado, canal e comportamento do público.</p></li>
-<li><span class="step-letter">O</span><h3 lang="en">Objectives</h3><p>O que precisa mudar e qual indicador vai mostrar isso?</p></li>
-<li><span class="step-letter">O</span><h3 lang="en">Operation</h3><p>O que vamos testar, em qual canal e quando vamos decidir?</p></li>
-</ol></div></section>
+<div class="method-intro"><div><p class="kicker"><span></span> O QUE SIGNIFICA K-DOO?</p><h2 id="method-title">Quatro decisões antes de rodar a campanha.</h2></div><p>Explore as quatro etapas. Veja o que cada uma resolve e o que você leva para a próxima decisão.</p></div>
+<div class="method-deck" data-method>
+<div class="deck-controls" hidden>
+<div class="deck-progress" aria-hidden="true"><i></i></div>
+<div class="deck-tabs" aria-label="Etapas do método K-DOO">
+<button type="button" id="tab-knowledge" data-step="0" style="--tone:#55e5ee"><span class="tab-letter" aria-hidden="true">K</span><span><b lang="en">Knowledge</b><small>Conhecimento</small></span></button>
+<button type="button" id="tab-diagnosis" data-step="1" style="--tone:#80bfff"><span class="tab-letter" aria-hidden="true">D</span><span><b lang="en">Diagnosis</b><small>Diagnóstico</small></span></button>
+<button type="button" id="tab-objectives" data-step="2" style="--tone:#c4a4ff"><span class="tab-letter" aria-hidden="true">O</span><span><b lang="en">Objectives</b><small>Objetivos</small></span></button>
+<button type="button" id="tab-operation" data-step="3" style="--tone:#ff8dc7"><span class="tab-letter" aria-hidden="true">O</span><span><b lang="en">Operation</b><small>Operação</small></span></button>
+</div></div>
+<div class="deck-panels">
+<article class="deck-panel" id="painel-knowledge" style="--tone:#55e5ee" data-panel>
+<div class="deck-visual"><span class="deck-number">ETAPA 01 / 04</span><span class="deck-glyph" aria-hidden="true">K</span><p><strong lang="en">Knowledge</strong> <span>· Conhecimento</span></p></div>
+<div class="deck-copy"><h3>O que já sabemos de verdade?</h3><dl>
+<div><dt>O que a etapa faz</dt><dd>Reúne dados do mercado, histórico de campanhas e o que a equipe já aprendeu. Separa evidências de suposições.</dd></div>
+<div><dt>O que muda no negócio</dt><dd>Evita gastar de novo em apostas já refutadas e mostra quais lacunas valem uma investigação.</dd></div>
+</dl><p class="deck-output"><strong>Você sai com:</strong> Um mapa do que sabemos, do que supomos e do que falta descobrir.</p></div>
+</article>
+<article class="deck-panel" id="painel-diagnosis" style="--tone:#80bfff" data-panel>
+<div class="deck-visual"><span class="deck-number">ETAPA 02 / 04</span><span class="deck-glyph" aria-hidden="true">D</span><p><strong lang="en">Diagnosis</strong> <span>· Diagnóstico</span></p></div>
+<div class="deck-copy"><h3>Onde o resultado está travando?</h3><dl>
+<div><dt>O que a etapa faz</dt><dd>Cruza mercado, canal e comportamento do público. Procura a etapa em que a perda acontece antes de indicar uma ação.</dd></div>
+<div><dt>O que muda no negócio</dt><dd>Ajuda a concentrar verba e esforço no gargalo certo. Se a perda está no comparecimento, comprar mais alcance pode só aumentar o desperdício.</dd></div>
+</dl><p class="deck-output"><strong>Você sai com:</strong> Um gargalo prioritário e a hipótese que melhor explica a perda.</p></div>
+</article>
+<article class="deck-panel" id="painel-objectives" style="--tone:#c4a4ff" data-panel>
+<div class="deck-visual"><span class="deck-number">ETAPA 03 / 04</span><span class="deck-glyph" aria-hidden="true">O</span><p><strong lang="en">Objectives</strong> <span>· Objetivos</span></p></div>
+<div class="deck-copy"><h3>O que precisa mudar, e quanto?</h3><dl>
+<div><dt>O que a etapa faz</dt><dd>Transforma a hipótese em uma meta com indicador, ponto de partida, prazo e critério para julgar o teste.</dd></div>
+<div><dt>O que muda no negócio</dt><dd>Alinha marketing e operação pelo mesmo resultado. Mais cliques, por exemplo, não bastam se a meta é aumentar matrículas.</dd></div>
+</dl><p class="deck-output"><strong>Você sai com:</strong> Uma meta que a equipe consegue acompanhar e usar para decidir.</p></div>
+</article>
+<article class="deck-panel" id="painel-operation" style="--tone:#ff8dc7" data-panel>
+<div class="deck-visual"><span class="deck-number">ETAPA 04 / 04</span><span class="deck-glyph" aria-hidden="true">O</span><p><strong lang="en">Operation</strong> <span>· Operação</span></p></div>
+<div class="deck-copy"><h3>O que faremos primeiro?</h3><dl>
+<div><dt>O que a etapa faz</dt><dd>Desenha o teste com público, canal, responsável e prazo. Combina o que fazer se o resultado melhorar ou ficar parado.</dd></div>
+<div><dt>O que muda no negócio</dt><dd>Dispensa uma campanha inteira para validar a ideia. A equipe aprende em escala menor antes de ampliar, ajustar ou parar.</dd></div>
+</dl><p class="deck-output"><strong>Você sai com:</strong> Um plano executável, com responsáveis e uma data para decidir.</p></div>
+</article>
+</div>
+<div class="deck-nav" hidden><span data-count aria-live="polite" aria-atomic="true"></span><div><button type="button" data-back aria-label="Etapa anterior">←</button><button type="button" data-next aria-label="Próxima etapa">Próxima etapa <span aria-hidden="true">→</span></button></div></div>
+</div></div></section>
 <section class="case shell" aria-labelledby="case-title">
 <div class="case-pitch"><p class="kicker"><span></span> UM GOSTINHO DO MÉTODO · EXEMPLO FICTÍCIO</p><h2 id="case-title">“Precisamos de mais verba para anúncios.” Será?</h2><p>Uma faculdade já recebe inscrições, mas poucas viram matrículas. Antes de comprar mais alcance, use o <strong>diagnóstico triangular</strong>, uma das nove engrenagens, para localizar a perda.</p><a class="method-jump" href="#guia">Levar o exemplo completo para o meu próximo briefing <span aria-hidden="true">↓</span></a></div>
 <div class="case-board">
