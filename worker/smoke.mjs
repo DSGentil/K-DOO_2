@@ -1,0 +1,16 @@
+import {readFileSync} from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import assert from 'node:assert/strict';
+import worker from './worker.mjs';
+const db=new DatabaseSync(':memory:');
+db.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
+const env={ALLOWED_ORIGIN:'https://dsgentil.github.io',DB:{prepare(sql){return {bind(email){return {async run(){db.prepare(sql).run(email);return {success:true};}};}};}}};
+const req=(email,origin=env.ALLOWED_ORIGIN)=>new Request('https://worker.example/lead',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({email})});
+assert.equal((await worker.fetch(req('teste@example.invalid'),env)).status,200);
+assert.equal((await worker.fetch(req('TESTE@example.invalid'),env)).status,200);
+assert.equal(db.prepare('SELECT count(*) AS n FROM leads').get().n,1);
+assert.equal((await worker.fetch(req('invalid'),env)).status,422);
+assert.equal((await worker.fetch(req('teste@example.invalid','https://other.example'),env)).status,403);
+assert.equal((await worker.fetch(req('outro@example.invalid'),{...env,DB:null})).status,503);
+assert.equal((await worker.fetch(new Request('https://worker.example/lead',{method:'OPTIONS',headers:{Origin:env.ALLOWED_ORIGIN}}),env)).status,204);
+console.log('Cadastro, duplicatas, entrada inválida, origem, falha de banco e preflight verificados localmente');

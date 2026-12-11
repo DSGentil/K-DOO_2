@@ -1,0 +1,9 @@
+name = "k-doo-2-leads"
+main = "worker.mjs"
+compatibility_date = "2026-12-11"
+[vars]
+ALLOWED_ORIGIN = "https://dsgentil.github.io"
+[[d1_databases]]
+binding = "DB"
+database_name = "k-doo-2-leads"
+database_id = "PREENCHER_COM_ID_D1"
