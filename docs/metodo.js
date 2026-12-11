@@ -9,7 +9,7 @@ if(deck){
   if(index<0 || index>=tabs.length || index===active)return;
   if(active>=0 && panels[active].contains(document.activeElement)) focus=true;
   deck.dataset.direction=index<active?'back':'next';
-  tabs.forEach((t,i)=>{t.setAttribute('aria-selected',String(i===index));t.tabIndex=i===index?0:-1;});
+  tabs.forEach((t,i)=>{t.setAttribute('aria-selected',String(i===index));t.tabIndex=i===index?0:-1;t.dataset.slot=String((i-index+tabs.length)%tabs.length);});
   panels.forEach((p,i)=>{p.hidden=i!==index;});
   deck.style.setProperty('--progress',String((index+1)/tabs.length));
   count.textContent='Etapa '+(index+1)+' de '+tabs.length;
@@ -33,13 +33,15 @@ if(deck){
  back.addEventListener('click',()=>{const n=active-1;show(n,n===0);});
  next.addEventListener('click',()=>show((active+1)%tabs.length));
  let touch;
- track.addEventListener('touchstart',e=>{touch=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null;},{passive:true});
- track.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
- track.addEventListener('touchend',e=>{
+ for(const surface of [track,list]){
+ surface.addEventListener('touchstart',e=>{touch=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null;},{passive:true});
+ surface.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
+ surface.addEventListener('touchend',e=>{
   if(!touch || e.changedTouches.length!==1)return;
   const dx=e.changedTouches[0].clientX-touch[0],dy=e.changedTouches[0].clientY-touch[1];touch=null;
   if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.5)show(active+(dx<0?1:-1));
  },{passive:true});
+ }
  deck.querySelector('.deck-controls').hidden=false;
  deck.querySelector('.deck-nav').hidden=false;
  show(0);
