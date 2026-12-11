@@ -1,6 +1,6 @@
 'use strict';
-for(const deck of document.querySelectorAll('[data-method]')){
- const isCase=deck.dataset.kind==='case';
+const deck=document.querySelector('[data-method]');
+if(deck){
  const tabs=[...deck.querySelectorAll('[data-step]')], panels=[...deck.querySelectorAll('[data-panel]')];
  const list=deck.querySelector('.deck-tabs'), track=deck.querySelector('.deck-panels');
  const back=deck.querySelector('[data-back]'), next=deck.querySelector('[data-next]'), count=deck.querySelector('[data-count]');
@@ -12,10 +12,10 @@ for(const deck of document.querySelectorAll('[data-method]')){
   tabs.forEach((t,i)=>{t.setAttribute('aria-selected',String(i===index));t.tabIndex=i===index?0:-1;});
   panels.forEach((p,i)=>{p.hidden=i!==index;});
   deck.style.setProperty('--progress',String((index+1)/tabs.length));
-  count.textContent=(isCase?'Caso ':'Etapa ')+(index+1)+' de '+tabs.length;
+  count.textContent='Etapa '+(index+1)+' de '+tabs.length;
   back.disabled=index===0;
-  next.firstChild.textContent=index===tabs.length-1?'Voltar ao início ':(isCase?'Próximo caso ':'Próxima etapa ');
-  next.setAttribute('aria-label',index===tabs.length-1?(isCase?'Voltar ao primeiro caso':'Voltar à primeira etapa'):(isCase?'Próximo caso':'Próxima etapa'));
+  next.firstChild.textContent=index===tabs.length-1?'Voltar ao início ':'Próxima etapa ';
+  next.setAttribute('aria-label',index===tabs.length-1?'Voltar à primeira etapa':'Próxima etapa');
   active=index;
   if(focus)tabs[index].focus({preventScroll:true});
  }
