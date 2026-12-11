@@ -224,3 +224,17 @@ dialog{color:var(--white);background:var(--brand);border:1px solid #688695;borde
 .pitch .method-scribble:hover .method-sketch{transform:translate(2px,3px)}
 .pitch .method-scribble:focus-visible{outline:2px solid #87eef5;outline-offset:5px;border-radius:2px}
 @media(prefers-reduced-motion:reduce){.pitch .method-sketch{transition:none}.pitch .method-scribble:hover .method-sketch{transform:none}}
+
+/* Abaixo das cartas, leitura editorial aberta no próprio fundo da seção. */
+.method-gallery .deck-panel{border:0;border-radius:0;background:transparent;overflow:visible}
+.method-gallery .deck-panel:focus-visible{outline-offset:6px}
+.method-gallery .deck-panel + .deck-panel:not([role=tabpanel]){margin-top:22px}
+.method-gallery .deck-nav{margin-bottom:25px}
+.method-editorial{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.48fr);gap:clamp(16px,5vw,58px);align-items:start;padding:clamp(18px,3vw,28px) 0 4px;border-top:1px solid #d8e7ed}
+.method-chapter,.method-aside-label{margin:0 0 7px;font-size:.76rem;font-weight:900;letter-spacing:.08em;color:#185e70;text-transform:uppercase}
+.method-chapter span{color:#4b7284;padding:0 .18em}
+.method-reading h3{margin:0 0 10px;max-width:21ch;font-size:clamp(1.7rem,3.2vw,2.6rem);letter-spacing:-.045em;line-height:1.08;text-wrap:balance}
+.method-story{margin:0;color:#365363;max-width:64ch;line-height:1.54}
+.method-takeaway{margin-top:8px;padding:0 0 0 14px;border-left:2px solid color-mix(in srgb,var(--tone) 58%,#507383)}
+.method-takeaway p:last-child{font-size:clamp(1rem,1.35vw,1.18rem);font-weight:800;line-height:1.42;margin:0;color:#163648;max-width:27ch}
+@media(max-width:660px){.method-editorial{grid-template-columns:1fr}.method-takeaway{margin-top:1px}.method-takeaway p:last-child{max-width:none}}
