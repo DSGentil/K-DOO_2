@@ -162,3 +162,34 @@ dialog{color:var(--white);background:var(--brand);border:1px solid #688695;borde
  .method-gallery .deck-tabs{height:245px}
 }
 @media(prefers-reduced-motion:reduce){.method-gallery .deck-tabs button{transition:none}}
+
+/* Contraste entre as seções; as cartas preservam a profundidade. */
+.pitch .method-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:1.05rem;min-height:44px;margin-top:2px;padding:5px 7px 5px 12px;border:1px solid #58ddeb;background:#16394a;color:#d9fbff;border-radius:9px;text-decoration:none;font-size:.94rem}
+.pitch .method-cta:hover{color:#fff;background:#23516a;box-shadow:0 0 20px #4ce6f035}
+.method-arrow{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:#65e8f0;color:#102736;font-size:1.25rem;line-height:1;font-weight:900}
+.pitch .method-cta:hover .method-arrow{transform:translateY(2px)}
+.method-gallery{background:#fff;color:#102736;border-color:#d6e5ec}
+.method-gallery .method-intro>p{color:#385466}
+.method-gallery .method-intro .kicker{color:#176072}
+.method-gallery .deck-tabs::before{background:radial-gradient(ellipse,#7ebeed35,transparent 72%)}
+.method-gallery .deck-tabs button[data-slot="0"]{box-shadow:0 17px 42px #1e35465c,0 0 23px color-mix(in srgb,var(--tone) 34%,transparent)}
+.method-gallery .deck-nav{color:#385466}
+.method-gallery .deck-nav button:disabled{background:#eef4f7;color:#516576;border-color:#d4e2ea}
+.method-gallery .deck-panel{border-color:#ccdfe8;background:#fff;color:#102736}
+.method-gallery .deck-copy dd{color:#385466}
+.method-gallery .deck-output{background:#edf6f8;color:#16384b;border-color:#228797}
+.method-gallery .method-deck :focus-visible{outline-color:#19769f}
+.case-pair-card{--synapse:#5dd7f2;position:relative;isolation:isolate;overflow:hidden}
+.case-pair-card + .case-pair-card{--synapse:#ef91cf}
+.synapse-art{position:absolute;z-index:-1;top:-10px;right:-15px;width:min(76%,470px);height:auto;pointer-events:none;color:var(--synapse);opacity:.27;mask-image:linear-gradient(141deg,transparent 7%,#000 62%,transparent 103%);filter:drop-shadow(0 0 9px currentColor)}
+.synapse-network{transform-origin:center}
+.synapse-network path{fill:none;stroke:currentColor;stroke-width:1.15;opacity:.61}
+.synapse-network .synapse-signal{stroke-width:2;stroke-dasharray:3 19;opacity:.52}
+.synapse-dot{fill:currentColor;stroke:#d9f8ff;stroke-width:.45;opacity:.73;transform-box:fill-box;transform-origin:center}
+.synapse-in .synapse-network{animation:synapse-depth 4.7s ease-out 1 both}
+.synapse-in .synapse-signal{animation:synapse-signal 4.7s linear 1 both}
+.synapse-in .synapse-dot{animation:synapse-pulse 3s ease-in-out var(--delay) 1 both}
+@keyframes synapse-depth{0%{transform:perspective(420px) rotateY(-14deg) translate(-14px,9px) scale(.96)}100%{transform:perspective(420px) rotateY(0) translate(0,0) scale(1)}}
+@keyframes synapse-signal{from{stroke-dashoffset:37;opacity:.38}43%{opacity:.98}to{stroke-dashoffset:0;opacity:.52}}
+@keyframes synapse-pulse{0%,100%{transform:scale(1);opacity:.73}44%{transform:scale(1.42);opacity:1}}
+@media(prefers-reduced-motion:reduce){.synapse-in .synapse-network,.synapse-in .synapse-signal,.synapse-in .synapse-dot{animation:none}.pitch .method-cta:hover .method-arrow{transform:none}}

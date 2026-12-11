@@ -4,7 +4,16 @@ if(deck){
  const tabs=[...deck.querySelectorAll('[data-step]')], panels=[...deck.querySelectorAll('[data-panel]')];
  const list=deck.querySelector('.deck-tabs'), track=deck.querySelector('.deck-panels');
  const back=deck.querySelector('[data-back]'), next=deck.querySelector('[data-next]'), count=deck.querySelector('[data-count]');
- let active=-1;
+ let active=-1, idleTimer;
+ const idleMs=60_000;
+ function armIdle(){
+  clearTimeout(idleTimer);
+  if(active<=0)return;
+  idleTimer=setTimeout(()=>{
+   if(track.matches(':hover') || track.contains(document.activeElement)){armIdle();return;}
+   show(0);
+  },idleMs);
+ }
  function show(index,focus=false){
   if(index<0 || index>=tabs.length || index===active)return;
   if(active>=0 && panels[active].contains(document.activeElement)) focus=true;
@@ -16,7 +25,7 @@ if(deck){
   back.disabled=index===0;
   next.firstChild.textContent=index===tabs.length-1?'Voltar ao início ':'Próxima etapa ';
   next.setAttribute('aria-label',index===tabs.length-1?'Voltar à primeira etapa':'Próxima etapa');
-  active=index;
+  active=index; armIdle();
   if(focus)tabs[index].focus({preventScroll:true});
  }
  list.setAttribute('role','tablist');
@@ -44,5 +53,13 @@ if(deck){
  }
  deck.querySelector('.deck-controls').hidden=false;
  deck.querySelector('.deck-nav').hidden=false;
+ for(const event of ['pointerdown','pointermove','keydown','touchstart','focusin','focusout']) deck.addEventListener(event,armIdle,{passive:true});
  show(0);
+}
+const exampleCards=document.querySelectorAll('.case-pair-card');
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const observeCards=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('synapse-in');observeCards.unobserve(e.target);}});
+ },{threshold:.18});
+ exampleCards.forEach(card=>observeCards.observe(card));
 }
