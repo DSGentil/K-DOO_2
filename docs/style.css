@@ -193,3 +193,26 @@ dialog{color:var(--white);background:var(--brand);border:1px solid #688695;borde
 @keyframes synapse-signal{from{stroke-dashoffset:37;opacity:.38}43%{opacity:.98}to{stroke-dashoffset:0;opacity:.52}}
 @keyframes synapse-pulse{0%,100%{transform:scale(1);opacity:.73}44%{transform:scale(1.42);opacity:1}}
 @media(prefers-reduced-motion:reduce){.synapse-in .synapse-network,.synapse-in .synapse-signal,.synapse-in .synapse-dot{animation:none}.pitch .method-cta:hover .method-arrow{transform:none}}
+
+/* Profundidade sem perder a nitidez da carta em primeiro plano. */
+.method-gallery .deck-tabs button{
+ transition:transform .77s cubic-bezier(.25,.70,.25,1),filter .68s ease,opacity .68s ease,box-shadow .65s ease;
+}
+.method-gallery .deck-tabs button[data-slot="0"]{transform:translateX(-50%) scale(1.105);filter:none}
+.method-gallery .deck-tabs button:is([data-slot="1"],[data-slot="3"]){filter:blur(.48px)}
+.method-gallery .deck-tabs button[data-slot="2"]{filter:blur(.75px)}
+.method-gallery .deck-panel[role=tabpanel]:not([hidden]){animation-duration:.52s;animation-timing-function:cubic-bezier(.24,.7,.28,1)}
+.case-scene{position:relative;isolation:isolate;overflow:hidden}
+.case-scene .case-pair{position:relative}
+.case-scene .case-pair-card{background:linear-gradient(140deg,#163849,#192a43)}
+.case-atmosphere{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.case-atmosphere::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 92% 6%,#24445756,transparent 31%),radial-gradient(ellipse at 3% 90%,#21425977,transparent 33%)}
+.case-atmosphere .synapse-art{z-index:auto;top:unset;right:unset;width:clamp(270px,49vw,860px);opacity:.43;mask-image:linear-gradient(145deg,transparent 0%,#000 38%,#000 68%,transparent 95%)}
+.case-atmosphere .synapse-art:first-child{color:#54d6ed;left:clamp(-175px,-9vw,-70px);bottom:-16%;transform:rotate(-16deg)}
+.case-atmosphere .synapse-art:last-child{color:#c28df4;right:clamp(-150px,-5vw,0px);top:-24%;transform:rotate(14deg)}
+@media(max-width:600px){
+ .method-gallery .deck-tabs button[data-slot="0"]{transform:translateX(-50%) scale(1.075)}
+ .case-atmosphere .synapse-art:last-child{right:-115px;top:0}
+ .case-atmosphere .synapse-art:first-child{left:-100px;bottom:-8%}
+}
+@media(prefers-reduced-motion:reduce){.method-gallery .deck-tabs button{transition:none}.method-gallery .deck-panel[role=tabpanel]:not([hidden]){animation:none}}

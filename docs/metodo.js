@@ -56,10 +56,10 @@ if(deck){
  for(const event of ['pointerdown','pointermove','keydown','touchstart','focusin','focusout']) deck.addEventListener(event,armIdle,{passive:true});
  show(0);
 }
-const exampleCards=document.querySelectorAll('.case-pair-card');
+const exampleScenes=document.querySelectorAll('.case-scene');
 if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
  const observeCards=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('synapse-in');observeCards.unobserve(e.target);}});
  },{threshold:.18});
- exampleCards.forEach(card=>observeCards.observe(card));
+ exampleScenes.forEach(scene=>observeCards.observe(scene));
 }
